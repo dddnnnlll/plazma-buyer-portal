@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d26">
+  <title>Заявка № 853933 · Кабинет покупателя</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">▦</span>Кабинет покупателя</a>
+      <nav aria-label="На странице">
+        <a href="#positions">Позиции</a>
+        <a href="#payer">Реквизиты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="intro" aria-labelledby="order-title">
+      <div>
+        <p class="eyebrow">Заявка на поставку</p>
+        <h1 id="order-title">Загрузка заявки</h1>
+        <p id="payer-name" class="subtitle"></p>
+      </div>
+      <label class="scenario" for="scenario">
+        <span>Этап в демо</span>
+        <select id="scenario" disabled></select>
+      </label>
+    </section>
+    <noscript><p>Чтобы просмотреть заявку, включите JavaScript.</p></noscript>
+    <p id="load-status" role="status">Загружаем данные…</p>
+    <div id="order-content" hidden>
+      <div class="overview">
+        <section class="card process" aria-labelledby="process-title">
+          <div class="process-heading">
+            <div>
+              <p class="eyebrow">Обработка заявки</p>
+              <h2 id="process-title"></h2>
+            </div>
+            <span class="state" id="stage-counter"></span>
+          </div>
+          <p id="stage-description" class="muted" aria-live="polite"></p>
+          <ol id="timeline" class="timeline" aria-label="Этапы обработки"></ol>
+          <div class="next"><strong>Что дальше</strong><span id="next-step"></span></div>
+        </section>
+        <section class="card invoice" aria-labelledby="invoice-title">
+          <div class="invoice-heading">
+            <h2 id="invoice-title">Счёт и оплата</h2>
+            <span id="payment-status" class="payment"></span>
+          </div>
+          <p class="invoice-label" id="amount-label"></p>
+          <strong class="amount" id="amount"></strong>
+          <p id="invoice-note"></p>
+          <a class="download" id="invoice-download" hidden><span aria-hidden="true">↓</span> Скачать счёт PDF</a>
+          <p class="training">Учебные данные. Счёт не предназначен для оплаты.</p>
+        </section>
+      </div>
+      <section id="positions" class="card positions" aria-labelledby="positions-title">
+        <div class="section-head">
+          <div>
+            <h2 id="positions-title">Товарные позиции</h2>
+            <p id="position-summary" class="muted"></p>
+          </div>
+          <label class="filter-label" for="position-filter">Показать
+            <select id="position-filter">
+              <option value="all">Все позиции</option>
+              <option value="pending">Ожидают подбора</option>
+            </select>
+          </label>
+        </div>
+        <div class="list-wrap">
+          <table id="product-table" role="table" aria-labelledby="positions-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">В заявке</th>
+                <th scope="col" role="columnheader">Предложение поставщика</th>
+                <th scope="col" role="columnheader">Кол-во</th>
+                <th scope="col" role="columnheader">Цена за ед.</th>
+                <th scope="col" role="columnheader">Сумма</th>
+                <th scope="col" role="columnheader">Отгрузка</th>
+              </tr>
+            </thead>
+            <tbody id="positions-body" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <p id="table-empty" class="empty" hidden>По этому фильтру позиций нет.</p>
+        <div class="table-foot">
+          <div><strong id="total-label"></strong><p id="total-note"></p></div>
+          <strong id="total-amount"></strong>
+        </div>
+      </section>
+      <section id="payer" class="card payer" aria-labelledby="payer-title">
+        <h2 id="payer-title">Реквизиты плательщика</h2>
+        <dl id="payer-data"></dl>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">Учебный прототип кабинета покупателя</footer>
+</body>
+</html>
